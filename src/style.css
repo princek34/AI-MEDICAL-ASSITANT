@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* AI Medical Assistant — Global Base */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+img,
+svg,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid #ff806d;
+    outline-offset: 4px;
+}
+
+::selection {
+    background: #146356;
+    color: #ffffff;
+}

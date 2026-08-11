@@ -1,0 +1,672 @@
+/* ============================================================
+   PREMIUM AI MEDICAL NAVBAR — PERFORMANCE OPTIMIZED
+   Visual design preserved
+============================================================ */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(5, 28, 26, 0.97) 0%,
+            rgba(5, 25, 23, 0.94) 100%
+        );
+
+    border-bottom: 1px solid rgba(111, 230, 204, 0.10);
+
+    /*
+     * Reduced shadow + blur.
+     * Keeps the glass appearance while lowering paint cost.
+     */
+    box-shadow:
+        0 6px 24px rgba(0, 0, 0, 0.11),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* ============================================================
+   SUBTLE TOP GLOW
+============================================================ */
+
+.header::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(81, 216, 186, 0.55),
+            transparent
+        );
+
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   HEADER INNER CONTAINER
+============================================================ */
+
+.header > div {
+    position: relative;
+    min-height: 76px;
+}
+
+
+/* ============================================================
+   LOGO
+============================================================ */
+
+.header .logo-mark {
+    width: 48px;
+    height: 52px;
+
+    display: grid;
+    place-items: center;
+
+    padding: 4px;
+    overflow: hidden;
+
+    border: 1px solid rgba(81, 216, 186, 0.22);
+    border-radius: 13px;
+
+    background: rgba(81, 216, 186, 0.06);
+
+    box-shadow:
+        0 6px 20px rgba(81, 216, 186, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.ai-medical-logo {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+
+    border-radius: 9px;
+
+    /*
+     * Removed expensive drop-shadow filter.
+     */
+    transition: transform 0.3s ease;
+}
+
+.header .logo:hover .ai-medical-logo {
+    transform: scale(1.06);
+}
+
+
+/* ============================================================
+   BRAND NAME
+============================================================ */
+
+.header .brand-name {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+
+    font-family: var(--font-body);
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1;
+
+    white-space: nowrap;
+}
+
+.header .brand-ai {
+    color: #55dec1;
+    font-weight: 700;
+
+    text-shadow:
+        0 0 14px rgba(81, 216, 186, 0.18);
+}
+
+.header .brand-medical {
+    color: #eef8f5;
+    font-weight: 500;
+}
+
+.header .logo:hover .brand-ai {
+    color: #72ead3;
+}
+
+.header .logo {
+    gap: 12px;
+}
+
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+
+.header .navbar {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+
+/* ============================================================
+   NAVIGATION LIST
+============================================================ */
+
+.header .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    margin: 0;
+    padding: 5px;
+
+    list-style: none;
+
+    border: 1px solid rgba(111, 230, 204, 0.075);
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.03),
+        0 6px 22px rgba(0, 0, 0, 0.06);
+
+    /*
+     * Smaller blur maintains the glass look.
+     */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+
+/* ============================================================
+   INDIVIDUAL LINK
+============================================================ */
+
+.header .nav-links a {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 40px;
+
+    padding: 0 15px;
+
+    border-radius: 999px;
+
+    color: #91aaa5;
+
+    text-decoration: none;
+
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* ============================================================
+   HOVER
+============================================================ */
+
+.header .nav-links a:hover {
+    color: #dff9f2;
+
+    background:
+        rgba(81, 216, 186, 0.065);
+
+    transform: translateY(-1px);
+}
+
+
+/* ============================================================
+   ACTIVE
+============================================================ */
+
+.header .nav-links a.active {
+    color: #63e2c8;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(81, 216, 186, 0.13),
+            rgba(81, 216, 186, 0.055)
+        );
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+
+/* ============================================================
+   ACTIVE GLOW DOT
+============================================================ */
+
+.header .nav-links a.active::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 4px;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #55dec1;
+
+    transform: translateX(-50%);
+
+    box-shadow:
+        0 0 6px rgba(81, 216, 186, 0.65);
+}
+
+
+/* ============================================================
+   NAV ACTIONS
+============================================================ */
+
+.header .nav-actions {
+    position: relative;
+    z-index: 5;
+}
+
+
+/* ============================================================
+   THEME BUTTON
+============================================================ */
+
+.header .theme-btn {
+    position: relative;
+
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(111, 230, 204, 0.10);
+    border-radius: 13px;
+
+    background:
+        rgba(255, 255, 255, 0.025);
+
+    color: #8ca9a2;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.header .theme-btn:hover {
+    border-color: rgba(81, 216, 186, 0.28);
+
+    background:
+        rgba(81, 216, 186, 0.07);
+
+    color: #55dec1;
+
+    transform: translateY(-2px);
+}
+
+
+/*
+ * Removed icon drop-shadow filter.
+ * The icon remains visually clean.
+ */
+.header .theme-btn i {
+    font-size: 0.85rem;
+}
+
+
+/* ============================================================
+   START DIAGNOSIS CTA
+============================================================ */
+
+.header .nav-cta {
+    position: relative;
+
+    min-height: 43px;
+
+    padding: 0 20px;
+
+    border: 1px solid rgba(255, 142, 125, 0.20);
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff806d,
+            #f96f5d
+        );
+
+    color: #ffffff;
+
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 8px 24px rgba(255, 128, 109, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+
+/* ============================================================
+   CTA SHINE
+============================================================ */
+
+.header .nav-cta::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.18),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.6s ease;
+}
+
+.header .nav-cta:hover::before {
+    left: 150%;
+}
+
+.header .nav-cta:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.04);
+
+    box-shadow:
+        0 12px 32px rgba(255, 128, 109, 0.21),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+
+/* ============================================================
+   MOBILE MENU BUTTON
+============================================================ */
+
+.header .menu-btn {
+    width: 42px;
+    height: 42px;
+
+    display: none;
+    place-items: center;
+
+    border: 1px solid rgba(111, 230, 204, 0.10);
+    border-radius: 13px;
+
+    background:
+        rgba(255, 255, 255, 0.025);
+
+    color: #d9eee9;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.header .menu-btn:hover {
+    border-color: rgba(81, 216, 186, 0.28);
+
+    background:
+        rgba(81, 216, 186, 0.07);
+
+    color: #55dec1;
+}
+
+
+/* ============================================================
+   SKIP LINK
+============================================================ */
+
+.skip-link {
+    position: fixed;
+
+    top: 10px;
+    left: 10px;
+
+    z-index: 9999;
+
+    padding: 9px 14px;
+
+    border-radius: 8px;
+
+    background: #55dec1;
+    color: #06211e;
+
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transform: translateY(-150%);
+
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+
+/* ============================================================
+   SCROLLED HEADER
+============================================================ */
+
+.header.scrolled {
+    background:
+        rgba(4, 22, 21, 0.98);
+
+    border-bottom-color:
+        rgba(81, 216, 186, 0.15);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+
+/* ============================================================
+   RESPONSIVE — TABLET
+============================================================ */
+
+@media (max-width: 1000px) {
+
+    .header .nav-links a {
+        padding-inline: 11px;
+        font-size: 0.73rem;
+    }
+
+    .header .nav-links {
+        gap: 2px;
+    }
+
+    .header .nav-cta {
+        padding-inline: 16px;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+============================================================ */
+
+@media (max-width: 800px) {
+
+    .header > div {
+        min-height: 70px;
+    }
+
+    .header .navbar {
+        position: static;
+        transform: none;
+    }
+
+    .header .nav-links {
+        position: absolute;
+
+        top: calc(100% + 10px);
+        left: 16px;
+        right: 16px;
+
+        display: none;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 8px;
+
+        border-radius: 18px;
+
+        background:
+            rgba(5, 28, 26, 0.985);
+
+        border:
+            1px solid rgba(111, 230, 204, 0.12);
+
+        box-shadow:
+            0 18px 55px rgba(0, 0, 0, 0.28);
+
+        /*
+         * Reduced from 22px.
+         */
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .header .nav-links.open {
+        display: flex;
+    }
+
+    .header .nav-links a {
+        justify-content: flex-start;
+
+        width: 100%;
+
+        min-height: 46px;
+
+        padding-inline: 16px;
+
+        border-radius: 12px;
+    }
+
+    .header .nav-links a.active::after {
+        left: auto;
+        right: 14px;
+        bottom: 50%;
+
+        transform: translateY(50%);
+    }
+
+    .header .menu-btn {
+        display: grid;
+    }
+
+    .header .nav-cta {
+        display: none;
+    }
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+============================================================ */
+
+@media (max-width: 480px) {
+
+    .header > div {
+        width: calc(100% - 24px);
+    }
+
+    .header .logo > span:last-child {
+        font-size: 0.95rem;
+    }
+
+    .header .logo-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+    }
+
+    .header .theme-btn,
+    .header .menu-btn {
+        width: 39px;
+        height: 39px;
+    }
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .header *,
+    .header::before {
+        transition: none !important;
+    }
+}

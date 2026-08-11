@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ==============================
+         META
+    =============================== -->
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Medical Assistant — Smart, Instant Health Guidance</title>
+
+    <meta
+        name="description"
+        content="AI Medical Assistant helps you check symptoms, chat with an AI health assistant, calculate BMI, search medicines, and find nearby care — instantly, 24/7."
+    >
+
+    <meta
+        name="keywords"
+        content="AI Medical Assistant, Healthcare AI, Symptom Checker, BMI Calculator, Medicine Search"
+    >
+
+    <meta
+        name="author"
+        content="Prince Kumar"
+    >
+
+    <meta
+        name="theme-color"
+        content="#146356"
+    >
+
+    <meta
+        name="color-scheme"
+        content="light dark"
+    >
+
+    <!-- ==============================
+         OPEN GRAPH
+    =============================== -->
+    <meta
+        property="og:title"
+        content="AI Medical Assistant — Smart, Instant Health Guidance"
+    >
+
+    <meta
+        property="og:description"
+        content="Check symptoms, search medicines, calculate BMI, and get AI-powered guidance in seconds."
+    >
+
+    <meta
+        property="og:type"
+        content="website"
+    >
+
+    <!-- ==============================
+         FAVICON
+    =============================== -->
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23146356' d='M12 21s-6.7-4.35-9.3-8.6C.8 8.9 2 5 5.6 4.2 7.9 3.7 10 5 12 7.3 14 5 16.1 3.7 18.4 4.2 22 5 23.2 8.9 21.3 12.4 18.7 16.65 12 21 12 21z'/%3E%3C/svg%3E"
+    >
+
+    <!-- ==============================
+         CONNECTION HINTS
+    =============================== -->
+
+    <!-- Google Fonts -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <!-- Font Awesome CDN -->
+    <link
+        rel="preconnect"
+        href="https://cdnjs.cloudflare.com"
+        crossorigin
+    >
+
+    <!-- ==============================
+         GOOGLE FONTS
+         Keep existing typography/design
+    =============================== -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Poppins:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- ==============================
+         FONT AWESOME
+         Loaded without blocking first paint
+    =============================== -->
+    <link
+        rel="preload"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        as="style"
+        onload="this.onload=null;this.rel='stylesheet'"
+    >
+
+    <noscript>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        >
+    </noscript>
+
+    <!-- ==============================
+         EARLY THEME
+         Prevents light/dark flash
+    =============================== -->
+    <script>
+        (() => {
+            try {
+                const savedTheme =
+                    localStorage.getItem('ai-medical-theme');
+
+                if (savedTheme === 'light' || savedTheme === 'dark') {
+                    document.documentElement.dataset.theme =
+                        savedTheme;
+                } else {
+                    const prefersLight =
+                        window.matchMedia(
+                            '(prefers-color-scheme: light)'
+                        ).matches;
+
+                    document.documentElement.dataset.theme =
+                        prefersLight ? 'light' : 'dark';
+                }
+            } catch {
+                document.documentElement.dataset.theme = 'dark';
+            }
+        })();
+    </script>
+</head>
+
+<body data-theme="dark">
+
+    <!-- Accessibility -->
+    <a
+        class="skip-link"
+        href="#main"
+    >
+        Skip to content
+    </a>
+
+
+    <!--==================================
+                HEADER
+    ===================================-->
+
+    <header
+        class="header site-header relative z-50 w-full border-b border-white/10 bg-[#071f1d]/95 backdrop-blur-xl transition-all duration-300"
+        id="siteHeader"
+    >
+
+        <div
+            class="mx-auto flex min-h-[76px] w-[calc(100%-32px)] max-w-[1200px] items-center justify-between gap-4 sm:w-[calc(100%-40px)] lg:min-h-[82px] lg:w-[calc(100%-48px)]"
+        >
+
+            <!-- Logo -->
+            <a
+                href="#home"
+                class="logo group inline-flex shrink-0 items-center gap-3 text-white no-underline transition-transform duration-300 hover:-translate-y-0.5"
+                aria-label="AI Medical Assistant Home"
+            >
+
+                <span class="logo-mark">
+
+                    <img
+                        src="/ai-medical-logo.png"
+                        alt="AI Medical"
+                        class="ai-medical-logo"
+                        width="48"
+                        height="48"
+                        decoding="async"
+                    >
+
+                </span>
+
+                <span class="brand-name">
+                    <span class="brand-ai">AI</span>
+                    <span class="brand-medical">Medical</span>
+                </span>
+
+            </a>
+
+
+            <!-- Navigation -->
+            <nav
+                class="navbar"
+                aria-label="Primary"
+            >
+
+                <ul
+                    class="nav-links"
+                    id="navLinks"
+                >
+
+                    <li>
+                        <a
+                            href="#home"
+                            class="active"
+                        >
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#features">
+                            Features
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#services">
+                            How it works
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#about">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#contact">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+
+            <!-- Navigation Actions -->
+            <div
+                class="nav-actions flex shrink-0 items-center gap-2 sm:gap-3"
+            >
+
+                <!-- Theme -->
+                <button
+                    class="theme-btn grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-[#b8d0cb] transition-all duration-300 hover:rotate-6 hover:border-[#51d8ba]/50 hover:bg-[#51d8ba]/10 hover:text-[#51d8ba] active:scale-95 sm:h-11 sm:w-11"
+                    id="themeBtn"
+                    aria-label="Toggle dark mode"
+                    aria-pressed="false"
+                    type="button"
+                >
+
+                    <i
+                        class="fa-solid fa-moon text-sm sm:text-base"
+                        aria-hidden="true"
+                    ></i>
+
+                </button>
+
+
+                <!-- CTA -->
+                <a
+                    href="#services"
+                    class="primary-btn nav-cta inline-flex items-center justify-center rounded-full bg-[#ff806d] px-5 py-3 font-[Poppins,sans-serif] text-sm font-semibold text-white no-underline shadow-[0_10px_30px_rgba(255,128,109,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ff917f] hover:shadow-[0_14px_35px_rgba(255,128,109,0.28)] active:translate-y-0 active:scale-[0.98] sm:px-6 sm:py-3.5 sm:text-[0.95rem]"
+                >
+                    Start Diagnosis
+                </a>
+
+
+                <!-- Mobile Menu -->
+                <button
+                    class="menu-btn grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-white transition-all duration-300 hover:border-[#51d8ba]/50 hover:bg-[#51d8ba]/10 hover:text-[#51d8ba] active:scale-95 md:hidden"
+                    id="menuBtn"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="navLinks"
+                    type="button"
+                >
+
+                    <i
+                        class="fa-solid fa-bars text-base"
+                        aria-hidden="true"
+                    ></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main id="main">
+
+        <!--==================================
+                    HERO SECTION
+        ===================================-->
+
+        <section
+            id="home"
+            class="hero premium-hero"
+        >
+
+            <div
+                class="hero-bg-glow hero-bg-glow--left"
+                aria-hidden="true"
+            ></div>
+
+            <div
+                class="hero-bg-glow hero-bg-glow--right"
+                aria-hidden="true"
+            ></div>
+
+            <div
+                class="hero-grid"
+                aria-hidden="true"
+            ></div>
+
+
+            <div class="container hero-container">
+
+                <!-- LEFT CONTENT -->
+
+                <div class="hero-content">
+
+                    <span class="hero-badge">
+
+                        <i
+                            class="fa-solid fa-shield-heart"
+                            aria-hidden="true"
+                        ></i>
+
+                        AI Powered Healthcare
+
+                    </span>
+
+
+                    <h1>
+                        Smart medical guidance,
+                        <span class="italic">
+                            the instant you need it
+                        </span>
+                    </h1>
+
+
+                    <p class="hero-description">
+                        Describe how you feel and get an AI-backed read on possible causes,
+                        clear next steps, and answers to the medicine and dosage questions
+                        that come after.
+                    </p>
+
+
+                    <form
+                        class="search-box"
+                        id="symptomSearch"
+                        role="search"
+                        aria-label="Symptom search"
+                    >
+
+                        <div class="search-input-wrap">
+
+                            <i
+                                class="fa-solid fa-magnifying-glass search-icon"
+                                aria-hidden="true"
+                            ></i>
+
+                            <input
+                                type="text"
+                                id="symptomInput"
+                                name="symptoms"
+                                placeholder="Describe your symptoms — e.g. “sore throat and fatigue”"
+                                aria-label="Describe your symptoms"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="search-submit"
+                        >
+                            Check
+
+                            <i
+                                class="fa-solid fa-arrow-right"
+                                aria-hidden="true"
+                            ></i>
+
+                        </button>
+
+                    </form>
+
+
+                    <div class="hero-buttons">
+
+                        <a
+                            href="#services"
+                            class="primary-btn hero-primary-btn"
+                        >
+
+                            <span>Start Diagnosis</span>
+
+                            <i
+                                class="fa-solid fa-arrow-right"
+                                aria-hidden="true"
+                            ></i>
+
+                        </a>
+
+
+                        <a
+                            href="#contact"
+                            class="secondary-btn hero-secondary-btn"
+                        >
+
+                            <i
+                                class="fa-solid fa-comment-medical"
+                                aria-hidden="true"
+                            ></i>
+
+                            <span>Talk to AI</span>
+
+                        </a>
+
+                    </div>
+
+
+                    <dl class="hero-stats">
+
+                        <div class="hero-stat">
+
+                            <dt
+                                data-count="100"
+                                data-suffix="+"
+                            >
+                                0
+                            </dt>
+
+                            <dd>
+                                Medical topics covered
+                            </dd>
+
+                        </div>
+
+
+                        <div class="hero-stat">
+
+                            <dt class="static">
+                                24/7
+                            </dt>
+
+                            <dd>
+                                AI support, no waiting room
+                            </dd>
+
+                        </div>
+
+
+                        <div class="hero-stat">
+
+                            <dt
+                                data-count="99"
+                                data-suffix="%"
+                            >
+                                0
+                            </dt>
+
+                            <dd>
+                                Users report a clear next step
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+                </div>
+
+
+                <!-- RIGHT PREMIUM VISUAL -->
+
+                <div class="hero-visual">
+
+                    <div
+                        class="hero-orbit orbit-one"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div
+                        class="hero-orbit orbit-two"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div
+                        class="hero-orbit orbit-three"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div
+                        class="hero-visual-glow"
+                        aria-hidden="true"
+                    ></div>
+
+
+                    <!-- HEALTH CARD -->
+
+                    <article class="glass-card health-card">
+
+                        <div class="card-icon health-icon">
+                            <i
+                                class="fa-solid fa-heart-pulse"
+                                aria-hidden="true"
+                            ></i>
+                        </div>
+
+                        <div class="card-kicker">
+                            <span class="status-dot"></span>
+                            LIVE HEALTH STATUS
+                        </div>
+
+                        <h3>
+                            Everything looks good
+                        </h3>
+
+                        <p>
+                            Your current health indicators are within
+                            the normal range.
+                        </p>
+
+
+                        <div class="health-score">
+
+                            <div
+                                class="score-circle"
+                                aria-label="98 percent overall health"
+                            >
+                                <strong>98%</strong>
+                            </div>
+
+                            <div class="score-meta">
+
+                                <span>
+                                    Overall health
+                                </span>
+
+                                <span class="status-pill">
+
+                                    <i
+                                        class="fa-solid fa-circle"
+                                        aria-hidden="true"
+                                    ></i>
+
+                                    Excellent
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- AI FIGURE -->
+
+                    <div class="ai-figure">
+
+                        <div
+                            class="ai-figure-topline"
+                            aria-hidden="true"
+                        >
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div
+                            class="ai-figure-glow"
+                            aria-hidden="true"
+                        ></div>
+
+
+                        <svg
+                            class="doctor-illustration"
+                            viewBox="0 0 420 460"
+                            role="img"
+                            aria-label="Illustration of an AI health assistant reviewing vital signs"
+                        >
+
+                            <defs>
+
+                                <linearGradient
+                                    id="coatGrad"
+                                    x1="0"
+                                    y1="0"
+                                    x2="0"
+                                    y2="1"
+                                >
+                                    <stop
+                                        offset="0%"
+                                        stop-color="var(--surface)"
+                                    />
+
+                                    <stop
+                                        offset="100%"
+                                        stop-color="var(--mint)"
+                                    />
+
+                                </linearGradient>
+
+
+                                <linearGradient
+                                    id="figureGlow"
+                                    x1="0"
+                                    y1="0"
+                                    x2="1"
+                                    y2="1"
+                                >
+
+                                    <stop
+                                        offset="0%"
+                                        stop-color="var(--primary)"
+                                        stop-opacity=".16"
+                                    />
+
+                                    <stop
+                                        offset="100%"
+                                        stop-color="var(--accent)"
+                                        stop-opacity=".04"
+                                    />
+
+                                </linearGradient>
+
+                            </defs>
+
+
+                            <circle
+                                cx="210"
+                                cy="230"
+                                r="188"
+                                fill="url(#figureGlow)"
+                                class="bg-ring"
+                            />
+
+
+                            <rect
+                                x="120"
+                                y="170"
+                                width="180"
+                                height="230"
+                                rx="26"
+                                fill="url(#coatGrad)"
+                                stroke="var(--primary)"
+                                stroke-width="3"
+                            />
+
+
+                            <circle
+                                cx="210"
+                                cy="120"
+                                r="58"
+                                fill="var(--surface)"
+                                stroke="var(--primary)"
+                                stroke-width="3"
+                            />
+
+
+                            <path
+                                d="M172 118c0-24 17-40 38-40s38 16 38 40"
+                                fill="none"
+                                stroke="var(--primary)"
+                                stroke-width="3"
+                                stroke-linecap="round"
+                            />
+
+
+                            <circle
+                                cx="188"
+                                cy="120"
+                                r="5"
+                                fill="var(--primary)"
+                            />
+
+                            <circle
+                                cx="232"
+                                cy="120"
+                                r="5"
+                                fill="var(--primary)"
+                            />
+
+
+                            <path
+                                d="M182 205h56M210 177v56"
+                                stroke="var(--accent)"
+                                stroke-width="8"
+                                stroke-linecap="round"
+                            />
+
+
+                            <path
+                                d="M120 320 L165 320 L180 285 L200 350 L218 300 L235 320 L300 320"
+                                fill="none"
+                                stroke="var(--accent)"
+                                stroke-width="4"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="chest-pulse"
+                            />
+
+
+                            <rect
+                                x="100"
+                                y="170"
+                                width="34"
+                                height="90"
+                                rx="10"
+                                fill="var(--surface)"
+                                stroke="var(--primary)"
+                                stroke-width="3"
+                            />
+
+
+                            <rect
+                                x="286"
+                                y="170"
+                                width="34"
+                                height="90"
+                                rx="10"
+                                fill="var(--surface)"
+                                stroke="var(--primary)"
+                                stroke-width="3"
+                            />
+
+                        </svg>
+
+
+                        <div class="ai-figure-label">
+
+                            <span class="label-pulse"></span>
+
+                            AI HEALTH MONITOR
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ANALYSIS CARD -->
+
+                    <article class="glass-card analysis-card">
+
+                        <div class="card-icon analysis-icon">
+
+                            <i
+                                class="fa-solid fa-wave-square"
+                                aria-hidden="true"
+                            ></i>
+
+                        </div>
+
+
+                        <div class="card-kicker">
+
+                            <span class="status-dot"></span>
+
+                            LIVE ANALYSIS
+
+                        </div>
+
+
+                        <h3>
+                            Heart rate
+                        </h3>
+
+
+                        <div class="bpm-row">
+
+                            <strong>72</strong>
+
+                            <span>BPM</span>
+
+                            <i
+                                class="fa-solid fa-heart-pulse"
+                                aria-hidden="true"
+                            ></i>
+
+                        </div>
+
+
+                        <div
+                            class="mini-chart"
+                            aria-hidden="true"
+                        >
+
+                            <svg
+                                viewBox="0 0 220 80"
+                                preserveAspectRatio="none"
+                            >
+
+                                <path
+                                    d="M0 45 C15 45 15 25 30 25 C45 25 40 55 55 55 C70 55 68 20 82 20 C96 20 90 48 108 48 C126 48 120 30 136 30 C152 30 150 45 165 45 C180 45 185 38 200 38 C208 38 214 40 220 40"
+                                    fill="none"
+                                    stroke="var(--primary)"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+
+                            </svg>
+
+                        </div>
+
+
+                        <span class="status-pill">
+
+                            <i
+                                class="fa-solid fa-circle"
+                                aria-hidden="true"
+                            ></i>
+
+                            Normal range
+
+                        </span>
+
+                    </article>
+
+
+                    <!-- SECURITY CHIP -->
+
+                    <div class="floating-chip">
+
+                        <span class="chip-pulse"></span>
+
+                        <i
+                            class="fa-solid fa-shield-heart"
+                            aria-hidden="true"
+                        ></i>
+
+                        <span>
+                            Private &amp; secure
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TRUST FEATURES -->
+
+                <div class="hero-features">
+
+                    <div class="hero-feature">
+
+                        <i
+                            class="fa-solid fa-shield-heart"
+                            aria-hidden="true"
+                        ></i>
+
+                        <div>
+                            <strong>
+                                100% Private
+                            </strong>
+
+                            <span>
+                                Your data stays protected
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-feature">
+
+                        <i
+                            class="fa-solid fa-bolt"
+                            aria-hidden="true"
+                        ></i>
+
+                        <div>
+                            <strong>
+                                Instant Results
+                            </strong>
+
+                            <span>
+                                Get guidance in seconds
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-feature">
+
+                        <i
+                            class="fa-solid fa-circle-check"
+                            aria-hidden="true"
+                        ></i>
+
+                        <div>
+                            <strong>
+                                AI Assisted
+                            </strong>
+
+                            <span>
+                                Clear, structured guidance
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-feature">
+
+                        <i
+                            class="fa-regular fa-clock"
+                            aria-hidden="true"
+                        ></i>
+
+                        <div>
+                            <strong>
+                                Available 24/7
+                            </strong>
+
+                            <span>
+                                Support whenever you need
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!--==================================
+                FEATURES
+        ===================================-->
+
+        <section
+            id="features"
+            class="features"
+        >
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span class="eyebrow">
+                        Our features
+                    </span>
+
+                    <h2>
+                        Everything you need, in one place
+                    </h2>
+
+                    <p>
+                        AI-powered tools that help you understand symptoms, find medicine
+                        information, track your body, and reach the right care faster.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-grid">
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+                            <i
+                                class="fa-solid fa-stethoscope"
+                                aria-hidden="true"
+                            ></i>
+                        </div>
+
+                        <h3>
+                            Symptom Checker
+                        </h3>
+
+                        <p>
+                            Describe what you're feeling and get a ranked list of likely causes, backed by AI.
+                        </p>
+
+                        <a
+                            href="#services"
+                            class="learn-more"
+                        >
+                            Learn more
+
+                            <i
+                                class="fa-solid fa-arrow-right"
+                                aria-hidden="true"
+                            ></i>
+
+                        </a>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+                            <i
+                                class="fa-solid fa-robot"
+                                aria-hidden="true"
+                            ></i>
+                        </div>
+
+                        <h3>
+                            AI Chatbot
+                        </h3>
+
+                        <p>
+                            Chat with a virtual healthcare assistant that remembers context and asks the right follow-ups.
+                        </p>
+
+                        <a
+                            href="#contact"
+                            class="learn-more"
+                        >
+                            Start chat
+
+                            <i
+                                class="fa-solid fa-arrow-right"
+                                aria-hidden="true"
+                            ></i>
+
+                        </a>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+                            <i
+                                class="fa-solid fa-capsules"
+                                aria-hidden="true"
+                            ></i>
+                        </div>
+
+                        <h3>
+                            Medicine Search
+                        </h3>
+
+                        <p>
+                            Look up dosage, interactions, and side effects for thousands of medicines instantly.
+                        </p>
+
+                        <a
+                            href="#services"
+                            class="learn-more"
+                        >
+                            Search medicine
+
+                            <i
+                                class="fa-solid fa-arrow-right"
+                                aria-hidden="true"
+                            ></i>
+
+                        </a>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+                            <i
+                                class="fa-solid fa-weight-scale"
+                                aria-hidden="true"
+                            ></i>
+                        </div>
+
+                        <h3>
+                            BMI Calculator
+                        </h3>
+
+                        <p>
+                            Track your body health over time with a simple, visual BMI and trend calculator.
+                        </p>
+
+                        <a
+                            href="#services"
+                            class="learn-more"
+                        >
+                            Calculate BMI
+
+                            <i
+                                class="fa-solid fa-arrow-right"
+                                aria-hidden="true"
+                            ></i>
+
+                        </a>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+                            <i
+                                class="fa-solid fa-microphone"
+                                aria-hidden="true"
+                            ></i>
+                        </div>
+
+                        <h3>
+                            Voice Assistant
+                        </h3>
+
+                        <p>
+                            Talk naturally with the AI when typing isn't convenient — hands-free, always listening on request.
+                        </p>
+
+                        <a
+                            href="#contact"
+                            class="learn-more"
+                        >
+                            Try voice
+
+                            <i
+                                class="fa-solid fa-arrow-right"
+                                aria-hidden="true"
+                            ></i>
+
+                        </a>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+                            <i
+                                class="fa-solid fa-hospital"
+                                aria-hidden="true"
+                            ></i>
+                        </div>
+
+                        <h3>
+                            Nearby Hospitals
+                        </h3>
+
+                        <p>
+                            Locate nearby hospitals, clinics, and pharmacies ranked by distance and specialty.
+                        </p>
+
+                        <a
+                            href="#contact"
+                            class="learn-more"
+                        >
+                            Find care
+
+                            <i
+                                class="fa-solid fa-arrow-right"
+                                aria-hidden="true"
+                            ></i>
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!--==================================
+                HOW IT WORKS
+        ===================================-->
+
+        <section
+            id="services"
+            class="how-it-works"
+        >
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span class="eyebrow">
+                        How it works
+                    </span>
+
+                    <h2>
+                        From symptom to answer in three steps
+                    </h2>
+
+                    <p>
+                        No accounts, no waiting rooms — just a clear path to the next right action.
+                    </p>
+
+                </div>
+
+
+                <ol class="steps">
+
+                    <li class="step">
+
+                        <span class="step-index">
+                            01
+                        </span>
+
+                        <h3>
+                            Describe how you feel
+                        </h3>
+
+                        <p>
+                            Type or speak your symptoms in plain language — the more detail, the sharper the read.
+                        </p>
+
+                    </li>
+
+
+                    <li class="step">
+
+                        <span class="step-index">
+                            02
+                        </span>
+
+                        <h3>
+                            AI analyzes your input
+                        </h3>
+
+                        <p>
+                            The assistant cross-references your symptoms against a medical knowledge base in real time.
+                        </p>
+
+                    </li>
+
+
+                    <li class="step">
+
+                        <span class="step-index">
+                            03
+                        </span>
+
+                        <h3>
+                            Get a clear next step
+                        </h3>
+
+                        <p>
+                            Receive likely causes, self-care guidance, and — when it matters — a nudge to see a doctor.
+                        </p>
+
+                    </li>
+
+                </ol>
+
+            </div>
+
+        </section>
+
+
+        <!--==================================
+                ABOUT
+        ===================================-->
+
+        <section
+            id="about"
+            class="about"
+        >
+
+            <div class="container about-container">
+
+                <div class="about-content">
+
+                    <span class="eyebrow">
+                        About the project
+                    </span>
+
+                    <h2>
+                        Built to make health information easier to reach
+                    </h2>
+
+                    <p>
+                        AI Medical Assistant combines a large medical knowledge base with a
+                        conversational interface, so the first answer to a health question
+                        is never a blank search bar. It's a starting point for understanding
+                        what's going on with your body — not a replacement for a doctor.
+                    </p>
+
+
+                    <ul class="about-list">
+
+                        <li>
+                            <i
+                                class="fa-solid fa-circle-check"
+                                aria-hidden="true"
+                            ></i>
+
+                            Symptom guidance grounded in medical references
+                        </li>
+
+                        <li>
+                            <i
+                                class="fa-solid fa-circle-check"
+                                aria-hidden="true"
+                            ></i>
+
+                            Clear escalation prompts when care is needed urgently
+                        </li>
+
+                        <li>
+                            <i
+                                class="fa-solid fa-circle-check"
+                                aria-hidden="true"
+                            ></i>
+
+                            Private by default — conversations aren't sold or shared
+                        </li>
+
+                    </ul>
+
+
+                    <a
+                        href="#contact"
+                        class="secondary-btn"
+                    >
+                        Get in touch
+                    </a>
+
+
+                    <p class="medical-disclaimer">
+
+                        <i
+                            class="fa-solid fa-circle-info"
+                            aria-hidden="true"
+                        ></i>
+
+                        AI guidance is for informational purposes and is not a substitute for professional medical advice.
+
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="about-panel"
+                    aria-hidden="true"
+                >
+
+                    <div class="vital-card">
+
+                        <span class="vital-label">
+
+                            <i
+                                class="fa-solid fa-wave-square"
+                                aria-hidden="true"
+                            ></i>
+
+                            Response time
+
+                        </span>
+
+                        <span class="vital-value">
+                            &lt; 2s
+                        </span>
+
+                    </div>
+
+
+                    <div class="vital-card">
+
+                        <span class="vital-label">
+
+                            <i
+                                class="fa-solid fa-book-medical"
+                                aria-hidden="true"
+                            ></i>
+
+                            Reference sources
+
+                        </span>
+
+                        <span class="vital-value">
+                            1,200+
+                        </span>
+
+                    </div>
+
+
+                    <div class="vital-card">
+
+                        <span class="vital-label">
+
+                            <i
+                                class="fa-solid fa-lock"
+                                aria-hidden="true"
+                            ></i>
+
+                            Data retention
+
+                        </span>
+
+                        <span class="vital-value">
+                            None by default
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!--==================================
+                CTA
+        ===================================-->
+
+        <section class="cta">
+
+            <div class="container">
+
+                <div class="cta-box">
+
+                    <h2>
+                        Your health, powered by AI
+                    </h2>
+
+                    <p>
+                        Get fast insights, monitor your health, and receive AI-assisted medical guidance — whenever you need it.
+                    </p>
+
+                    <a
+                        href="#contact"
+                        class="primary-btn"
+                    >
+                        Get started
+
+                        <i
+                            class="fa-solid fa-arrow-right"
+                            aria-hidden="true"
+                        ></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!--==================================
+                CONTACT
+        ===================================-->
+
+        <section
+            id="contact"
+            class="contact"
+        >
+
+            <div class="container contact-container">
+
+                <div class="section-title left">
+
+                    <span class="eyebrow">
+                        Contact
+                    </span>
+
+                    <h2>
+                        Questions before you start?
+                    </h2>
+
+                    <p>
+                        Reach the team directly, or jump straight into a chat with the assistant.
+                    </p>
+
+                </div>
+
+
+                <form
+                    class="contact-form"
+                    id="contactForm"
+                >
+
+                    <div class="form-row">
+
+                        <label for="name">
+                            Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            required
+                            placeholder="Your name"
+                        >
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <label for="email">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                        >
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <label for="message">
+                            Message
+                        </label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="4"
+                            required
+                            placeholder="How can we help?"
+                        ></textarea>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Send message
+                    </button>
+
+
+                    <p
+                        class="form-status"
+                        id="formStatus"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!--==================================
+            FOOTER
+    ===================================-->
+
+    <footer>
+
+        <div class="container footer-container">
+
+            <div class="footer-grid">
+
+
+                <div class="footer-brand">
+
+                    <h3>
+
+                        <i
+                            class="fa-solid fa-heart-pulse"
+                            aria-hidden="true"
+                        ></i>
+
+                        AI Medical Assistant
+
+                    </h3>
+
+
+                    <p>
+                        AI-powered healthcare platform providing symptom checking,
+                        medicine information, BMI tools, and intelligent health assistance.
+                    </p>
+
+
+                    <div class="social-links">
+
+                        <a
+                            href="#"
+                            aria-label="Facebook"
+                        >
+                            <i
+                                class="fab fa-facebook-f"
+                                aria-hidden="true"
+                            ></i>
+                        </a>
+
+                        <a
+                            href="#"
+                            aria-label="LinkedIn"
+                        >
+                            <i
+                                class="fab fa-linkedin-in"
+                                aria-hidden="true"
+                            ></i>
+                        </a>
+
+                        <a
+                            href="#"
+                            aria-label="GitHub"
+                        >
+                            <i
+                                class="fab fa-github"
+                                aria-hidden="true"
+                            ></i>
+                        </a>
+
+                        <a
+                            href="#"
+                            aria-label="Instagram"
+                        >
+                            <i
+                                class="fab fa-instagram"
+                                aria-hidden="true"
+                            ></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>
+                        Quick links
+                    </h4>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="#home">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#features">
+                                Features
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#services">
+                                How it works
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#contact">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>
+                        Services
+                    </h4>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="#features">
+                                Symptom Checker
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#features">
+                                AI Chatbot
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#features">
+                                BMI Calculator
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#features">
+                                Medicine Search
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>
+                        Newsletter
+                    </h4>
+
+                    <p class="footer-note">
+                        Health tips and product updates, at most twice a month.
+                    </p>
+
+
+                    <form
+                        class="newsletter"
+                        id="newsletterForm"
+                    >
+
+                        <label
+                            class="visually-hidden"
+                            for="newsletterEmail"
+                        >
+                            Email address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="newsletterEmail"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+
+
+                        <button
+                            type="submit"
+                            aria-label="Subscribe to newsletter"
+                        >
+
+                            <i
+                                class="fa-solid fa-paper-plane"
+                                aria-hidden="true"
+                            ></i>
+
+                        </button>
+
+                    </form>
+
+
+                    <p class="privacy-note">
+
+                        <i
+                            class="fa-solid fa-lock"
+                            aria-hidden="true"
+                        ></i>
+
+                        We respect your privacy. No spam ever.
+
+                    </p>
+
+
+                    <p
+                        class="form-status newsletter-status"
+                        id="newsletterStatus"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 AI Medical Assistant. All rights reserved.
+                </p>
+
+
+                <a
+                    href="#home"
+                    class="back-to-top"
+                    id="backToTop"
+                    aria-label="Back to top"
+                >
+
+                    <i
+                        class="fa-solid fa-arrow-up"
+                        aria-hidden="true"
+                    ></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ==============================
+         VITE APPLICATION
+    =============================== -->
+
+    <script
+        type="module"
+        src="/src/js/main.js"
+    ></script>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+// ==========================================================================
+// AI MEDICAL ASSISTANT — TYPOGRAPHY SYSTEM
+// Performance optimized — visual design preserved
+// ==========================================================================
+
+@use "variables" as *;
+
+
+// --------------------------------------------------------------------------
+// Base Typography
+// --------------------------------------------------------------------------
+
+body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 400;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    /*
+     * Avoid forcing expensive text rendering optimization.
+     * Browser default is generally faster and sufficient.
+     */
+    text-rendering: auto;
+}
+
+
+// --------------------------------------------------------------------------
+// Headings
+// --------------------------------------------------------------------------
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+
+    color: var(--color-ink);
+
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+
+// --------------------------------------------------------------------------
+// Heading Scale
+// --------------------------------------------------------------------------
+
+h1 {
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+}
+
+h2 {
+    font-size: clamp(2.25rem, 5vw, 4rem);
+}
+
+h3 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+h4 {
+    font-size: 1.5rem;
+}
+
+h5 {
+    font-size: 1.25rem;
+}
+
+h6 {
+    font-size: 1.0625rem;
+}
+
+
+// --------------------------------------------------------------------------
+// Paragraphs
+// --------------------------------------------------------------------------
+
+p {
+    margin: 0;
+    color: var(--color-ink-soft);
+}
+
+
+// --------------------------------------------------------------------------
+// Links
+// --------------------------------------------------------------------------
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+// --------------------------------------------------------------------------
+// Utility Typography
+// --------------------------------------------------------------------------
+
+.text-muted {
+    color: var(--color-ink-faint);
+}
+
+.text-primary {
+    color: var(--color-primary);
+}
+
+.text-accent {
+    color: var(--color-accent);
+}
+
+.text-center {
+    text-align: center;
+}
+
+
+// --------------------------------------------------------------------------
+// Responsive Typography
+// --------------------------------------------------------------------------
+
+@media (max-width: $breakpoint-md) {
+
+    body {
+        font-size: 0.9375rem;
+    }
+
+    h1 {
+        letter-spacing: -0.015em;
+    }
+
+    h2,
+    h3 {
+        letter-spacing: -0.01em;
+    }
+}

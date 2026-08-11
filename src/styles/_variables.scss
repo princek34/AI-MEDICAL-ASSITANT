@@ -1,0 +1,116 @@
+// ==========================================================================
+// AI MEDICAL ASSISTANT — DESIGN TOKENS
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Colors — Light Theme
+// --------------------------------------------------------------------------
+
+$color-ink: #10282b;
+$color-ink-soft: #4c6663;
+$color-ink-faint: #7f9794;
+
+$color-paper: #f4f6f2;
+$color-surface: #ffffff;
+$color-surface-alt: #eaf1ec;
+
+$color-primary: #146356;
+$color-primary-dark: #0c463d;
+
+$color-accent: #ff6b5b;
+$color-accent-dark: #e24b3b;
+$color-accent-soft: #ffe4df;
+
+$color-mint: #d3eee3;
+$color-border: #dde6e0;
+
+
+// --------------------------------------------------------------------------
+// Colors — Dark Theme
+// --------------------------------------------------------------------------
+
+$dark-color-ink: #eaf3f0;
+$dark-color-ink-soft: #a9c4bf;
+$dark-color-ink-faint: #6e8b86;
+
+$dark-color-paper: #0b1e20;
+$dark-color-surface: #10282a;
+$dark-color-surface-alt: #143430;
+
+$dark-color-primary: #57d9b8;
+$dark-color-primary-dark: #37b295;
+
+$dark-color-accent: #ff8a73;
+$dark-color-accent-dark: #ff6b4e;
+$dark-color-accent-soft: #2a2320;
+
+$dark-color-mint: #163a34;
+$dark-color-border: #1e3c3a;
+
+
+// --------------------------------------------------------------------------
+// Typography
+// --------------------------------------------------------------------------
+
+$font-display: "Fraunces", Georgia, serif;
+$font-body: "Poppins", system-ui, sans-serif;
+$font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+
+// --------------------------------------------------------------------------
+// Layout
+// --------------------------------------------------------------------------
+
+$container-width: 1180px;
+
+$spacing-unit: 8px;
+
+$space-1: $spacing-unit;
+$space-2: $spacing-unit * 2;
+$space-3: $spacing-unit * 3;
+$space-4: $spacing-unit * 4;
+$space-5: $spacing-unit * 5;
+$space-6: $spacing-unit * 6;
+$space-8: $spacing-unit * 8;
+$space-10: $spacing-unit * 10;
+$space-12: $spacing-unit * 12;
+
+
+// --------------------------------------------------------------------------
+// Border Radius
+// --------------------------------------------------------------------------
+
+$radius-sm: 10px;
+$radius-md: 18px;
+$radius-lg: 28px;
+$radius-pill: 999px;
+
+
+// --------------------------------------------------------------------------
+// Transitions
+// --------------------------------------------------------------------------
+
+$transition-fast: 180ms ease;
+$transition-base: 250ms ease;
+$transition-slow: 350ms ease;
+
+
+// --------------------------------------------------------------------------
+// Breakpoints
+// --------------------------------------------------------------------------
+
+$breakpoint-sm: 560px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 900px;
+$breakpoint-xl: 1200px;
+
+
+// --------------------------------------------------------------------------
+// Z-Index
+// --------------------------------------------------------------------------
+
+$z-base: 1;
+$z-header: 100;
+$z-overlay: 500;
+$z-modal: 1000;
+$z-toast: 1100;
